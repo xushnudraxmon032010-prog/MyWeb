@@ -1130,6 +1130,18 @@ function App() {
             <div className="topbar-actions">
               <button
                 type="button"
+                className="sms-toggle-btn desktop-nav-chat"
+                aria-label="Chat qutisi"
+                onClick={openChatModal}
+              >
+                <span className="sms-icon" aria-hidden="true">💬</span>
+                <span className="sms-btn-label">Chat</span>
+                {pendingAcquaintances.length > 0 && (
+                  <span className="sms-badge-count">{pendingAcquaintances.length}</span>
+                )}
+              </button>
+              <button
+                type="button"
                 className="theme-toggle-btn"
                 aria-label={theme === 'dark' ? 'Light modega o‘tish' : 'Dark modega o‘tish'}
                 title={theme === 'dark' ? 'Light mode' : 'Dark mode'}

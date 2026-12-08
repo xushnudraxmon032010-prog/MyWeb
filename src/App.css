@@ -1418,6 +1418,16 @@ textarea {
   font-size: 1rem;
 }
 
+.topbar-actions > .desktop-nav-chat {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .topbar-actions > .desktop-nav-chat {
+    display: inline-flex;
+  }
+}
+
 .review-modal {
   position: relative;
   width: min(100%, 440px);
