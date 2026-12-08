@@ -1,4 +1,6 @@
 export default function ServicesPage({ services, reviews, openReviewModal }) {
+  const serviceIcons = ['🌐', '⚙️', '📲'];
+
   return (
     <>
       <section id="services" className="info-section services-section">
@@ -18,9 +20,10 @@ export default function ServicesPage({ services, reviews, openReviewModal }) {
         </div>
 
         <div className="service-grid">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <article key={service.number} className={`service-card ${service.tone}`}>
               <span className="service-number">{service.number}</span>
+              <span className="service-sticker" aria-hidden="true">{serviceIcons[index] || '✨'}</span>
               <div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>

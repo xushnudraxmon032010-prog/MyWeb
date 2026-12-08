@@ -1,4 +1,6 @@
 export default function ProjectsPage({ projects, profile }) {
+  const projectIcons = ['💻', '🎮', '📱'];
+
   return (
     <>
       <section id="projects" className="info-section projects-section">
@@ -11,11 +13,11 @@ export default function ProjectsPage({ projects, profile }) {
         </div>
 
         <div className="project-grid">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <article key={project.number} className={`project-card ${project.tone}`}>
               <div className="project-card-top">
                 <span className="project-number">{project.number}</span>
-                <span className="project-mark" aria-hidden="true">↗</span>
+                <span className="project-mark project-sticker" aria-hidden="true">{projectIcons[index] || '✨'}</span>
               </div>
               <div>
                 <h3>{project.title}</h3>

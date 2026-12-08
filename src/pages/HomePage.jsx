@@ -9,6 +9,11 @@ export default function HomePage({ profile, friends, approvedAcquaintances, pars
             <span>.</span>
           </h1>
           <p className="lead">{profile.bio}</p>
+          <div className="personality-stickers" aria-label="Intereslar va ko‘nikmalar">
+            <span><b aria-hidden="true">⚛️</b> React</span>
+            <span><b aria-hidden="true">🎨</b> Dizayn</span>
+            <span><b aria-hidden="true">🚀</b> Loyihalar</span>
+          </div>
 
           <div className="hero-actions">
             <a href="#about" className="primary-btn">

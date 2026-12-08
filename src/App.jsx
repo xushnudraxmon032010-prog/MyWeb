@@ -1119,6 +1119,9 @@ function App() {
                 )}
               </button>
 
+              <button type="button" className="role-toggle" onClick={handleAdminButtonClick}>
+                {isAdminLoggedIn ? 'Super admin' : 'Login'}
+              </button>
               <button
                 type="button"
                 className="theme-toggle-btn"

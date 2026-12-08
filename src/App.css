@@ -233,6 +233,37 @@ button {
   color: var(--muted);
 }
 
+.personality-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.personality-stickers span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-muted);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 7px 18px rgba(16, 46, 36, 0.06);
+  transform: rotate(-1deg);
+}
+
+.personality-stickers span:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.personality-stickers b {
+  font-size: 1rem;
+}
+
 .hero-actions {
   margin-top: 28px;
   display: flex;
@@ -475,6 +506,13 @@ button {
   font-size: 1.2rem;
 }
 
+.project-sticker {
+  border: none;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 8px 18px rgba(16, 46, 36, 0.12);
+  transform: rotate(4deg);
+}
+
 .project-card h3 {
   margin: 0 0 10px;
   font-size: 1.55rem;
@@ -544,6 +582,25 @@ button {
   opacity: 0.7;
 }
 
+.service-sticker {
+  position: absolute;
+  margin-top: 6px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(16, 46, 36, 0.1);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 20px rgba(16, 46, 36, 0.12);
+  font-size: 1.35rem;
+  transform: rotate(-3deg);
+}
+
+.service-card {
+  position: relative;
+}
+
 .service-card h3 {
   margin: 0 0 10px;
   font-size: 1.55rem;
@@ -596,6 +653,30 @@ button {
   flex-direction: column;
   justify-content: flex-end;
 }
+
+.interest-card::before {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 18px rgba(16, 46, 36, 0.1);
+  font-size: 1.25rem;
+  transform: rotate(4deg);
+}
+
+.interest-card {
+  position: relative;
+}
+
+.interest-card.tone-1::before { content: '💻'; }
+.interest-card.tone-2::before { content: '📚'; }
+.interest-card.tone-3::before { content: '🎨'; }
+.interest-card.tone-4::before { content: '🤖'; }
 
 .interest-card span {
   font-size: 0.78rem;
@@ -3212,6 +3293,15 @@ request-helper-text{
     gap: 4px;
   }
 
+  .topbar-actions > .role-toggle {
+    min-height: 44px;
+    max-width: 74px;
+    padding: 8px 10px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .topbar-actions .sms-toggle-btn {
     width: 44px;
     height: 44px;
@@ -3221,10 +3311,6 @@ request-helper-text{
 
   .topbar-actions .sms-btn-label,
   .topbar-actions .sms-badge-count {
-    display: none;
-  }
-
-  .topbar-actions > .role-toggle {
     display: none;
   }
 
