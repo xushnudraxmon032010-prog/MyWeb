@@ -159,6 +159,14 @@ const playSmsTone = () => {
 
 function App() {
   const [role, setRole] = useState(() => localStorage.getItem('myweb-role') || 'people');
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem('myweb-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+    if (typeof window.matchMedia === 'function') {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    return 'light';
+  });
   const [currentPage, setCurrentPage] = useState('home');
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false);
   const [profile, setProfile] = useState(initialProfile);
@@ -717,6 +725,12 @@ function App() {
   }, [isAdminLoggedIn]);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    localStorage.setItem('myweb-theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
     if (!isSidebarOpen) return undefined;
 
     const closeOnEscape = (event) => {
@@ -742,6 +756,10 @@ function App() {
     }
 
     setShowLogin(true);
+  };
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark');
   };
 
   const handleLoginSubmit = async (event) => {
@@ -1054,18 +1072,19 @@ function App() {
   return (
     <div
       className="myweb-app"
+      data-theme={theme}
       style={{
-        '--ink': brand.colors.ink,
-        '--forest': brand.colors.forest,
-        '--forest-dark': brand.colors.forestDark,
-        '--leaf': brand.colors.leaf,
+        '--ink': theme === 'dark' ? '#EAF3EF' : brand.colors.ink,
+        '--forest': theme === 'dark' ? '#76C5A5' : brand.colors.forest,
+        '--forest-dark': theme === 'dark' ? '#BFE5D3' : brand.colors.forestDark,
+        '--leaf': theme === 'dark' ? '#76C5A5' : brand.colors.leaf,
         '--gold': brand.colors.gold,
         '--gold-dark': brand.colors.goldDark,
-        '--paper': brand.colors.paper,
-        '--paper-muted': brand.colors.paperMuted,
-        '--line': brand.colors.line,
-        '--text': brand.colors.text,
-        '--muted': brand.colors.muted,
+        '--paper': theme === 'dark' ? '#101A16' : brand.colors.paper,
+        '--paper-muted': theme === 'dark' ? '#192722' : brand.colors.paperMuted,
+        '--line': theme === 'dark' ? '#30483E' : brand.colors.line,
+        '--text': theme === 'dark' ? '#EDF5F1' : brand.colors.text,
+        '--muted': theme === 'dark' ? '#AFC0B8' : brand.colors.muted,
         '--danger': brand.colors.danger,
       }}
     >
@@ -1098,6 +1117,16 @@ function App() {
                 {pendingAcquaintances.length > 0 && (
                   <span className="sms-badge-count">{pendingAcquaintances.length}</span>
                 )}
+              </button>
+
+              <button
+                type="button"
+                className="theme-toggle-btn"
+                aria-label={theme === 'dark' ? 'Light modega o‘tish' : 'Dark modega o‘tish'}
+                title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+                onClick={toggleTheme}
+              >
+                <span aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
               </button>
 
               <button
@@ -1156,6 +1185,15 @@ function App() {
 
               <button type="button" className="role-toggle sidebar-login" onClick={handleAdminButtonClick}>
                 {isAdminLoggedIn ? 'Super admin' : 'Login'}
+              </button>
+              <button
+                type="button"
+                className="theme-toggle-btn sidebar-theme-btn"
+                aria-label={theme === 'dark' ? 'Light modega o‘tish' : 'Dark modega o‘tish'}
+                onClick={toggleTheme}
+              >
+                <span aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
+                <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
               </button>
             </div>
           </aside>
