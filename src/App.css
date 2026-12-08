@@ -1448,25 +1448,6 @@ textarea {
 }
 
 @media (max-width: 900px) {
-  main:not(.admin-panel) > section {
-    display: none;
-    min-height: calc(100vh - 77px);
-  }
-
-  main:not(.admin-panel) > section#home,
-  main:not(.admin-panel) > section:target {
-    display: block;
-  }
-
-  main:not(.admin-panel):has(> section:target:not(#home)) > section#home {
-    display: none;
-  }
-
-  main:not(.admin-panel):has(> section#friends:target) > section#acquaintances,
-  main:not(.admin-panel):has(> section#friends:target) > section#acquaintance-form {
-    display: block;
-  }
-
   .hero,
   .footer-contact,
   .donate-intro,
