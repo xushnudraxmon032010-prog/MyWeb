@@ -159,6 +159,7 @@ const playSmsTone = () => {
 
 function App() {
   const [role, setRole] = useState(() => localStorage.getItem('myweb-role') || 'people');
+  const [isLoading, setIsLoading] = useState(true);
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('myweb-theme');
     if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
@@ -731,6 +732,11 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
+    const loadingTimer = window.setTimeout(() => setIsLoading(false), 1400);
+    return () => window.clearTimeout(loadingTimer);
+  }, []);
+
+  useEffect(() => {
     if (!isSidebarOpen) return undefined;
 
     const closeOnEscape = (event) => {
@@ -1088,6 +1094,19 @@ function App() {
         '--danger': brand.colors.danger,
       }}
     >
+      {isLoading && (
+        <div className="loading-screen" role="status" aria-live="polite" aria-label="Sahifa yuklanmoqda">
+          <div className="loading-card">
+            <img className="loading-logo" src="/favicon.svg" alt="" />
+            <div className="loading-name">MyWeb</div>
+            <div className="loading-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
+        </div>
+      )}
       {!isAdminDashboard && (
         <>
           <header className="topbar">
@@ -1105,23 +1124,6 @@ function App() {
             </nav>
 
             <div className="topbar-actions">
-              <button
-                type="button"
-                className="sms-toggle-btn"
-                title="Chat qutisi"
-                aria-label="Chat qutisi"
-                onClick={openChatModal}
-              >
-                <span className="sms-icon" aria-hidden="true">💬</span>
-                <span className="sms-btn-label">Chat</span>
-                {pendingAcquaintances.length > 0 && (
-                  <span className="sms-badge-count">{pendingAcquaintances.length}</span>
-                )}
-              </button>
-
-              <button type="button" className="role-toggle" onClick={handleAdminButtonClick}>
-                {isAdminLoggedIn ? 'Super admin' : 'Login'}
-              </button>
               <button
                 type="button"
                 className="theme-toggle-btn"
@@ -1188,15 +1190,6 @@ function App() {
 
               <button type="button" className="role-toggle sidebar-login" onClick={handleAdminButtonClick}>
                 {isAdminLoggedIn ? 'Super admin' : 'Login'}
-              </button>
-              <button
-                type="button"
-                className="theme-toggle-btn sidebar-theme-btn"
-                aria-label={theme === 'dark' ? 'Light modega o‘tish' : 'Dark modega o‘tish'}
-                onClick={toggleTheme}
-              >
-                <span aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
-                <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
               </button>
             </div>
           </aside>

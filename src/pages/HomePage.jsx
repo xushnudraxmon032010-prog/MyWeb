@@ -42,7 +42,9 @@ export default function HomePage({ profile, friends, approvedAcquaintances, pars
         </div>
 
         <div className="hero-card">
-          <div className="avatar-box">{profile.name.charAt(0)}</div>
+          <div className="avatar-box">
+            <img src="/profile.png" alt={`${profile.name} ${profile.surname}`} />
+          </div>
           <h3>
             {profile.name} {profile.surname}
           </h3>
