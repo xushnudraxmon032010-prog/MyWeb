@@ -732,7 +732,7 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    const loadingTimer = window.setTimeout(() => setIsLoading(false), 1400);
+    const loadingTimer = window.setTimeout(() => setIsLoading(false), 2600);
     return () => window.clearTimeout(loadingTimer);
   }, []);
 
@@ -1097,13 +1097,17 @@ function App() {
       {isLoading && (
         <div className="loading-screen" role="status" aria-live="polite" aria-label="Sahifa yuklanmoqda">
           <div className="loading-card">
-            <img className="loading-logo" src="/favicon.svg" alt="" />
-            <div className="loading-name">MyWeb</div>
-            <div className="loading-dots" aria-hidden="true">
-              <span />
-              <span />
-              <span />
+            <div className="loading-orbit" aria-hidden="true">
+              <span className="loading-spark loading-spark-one">✦</span>
+              <span className="loading-spark loading-spark-two">◆</span>
+              <span className="loading-spark loading-spark-three">●</span>
+              <div className="loading-mark">
+                <img src="/favicon.svg" alt="" />
+              </div>
             </div>
+            <p className="loading-greeting">Assalomu alaykum!</p>
+            <p className="loading-welcome">MyWebga xush kelibsiz</p>
+            <div className="loading-progress" aria-hidden="true"><span /></div>
           </div>
         </div>
       )}
